@@ -1,30 +1,38 @@
 {
-  "name": "ts-npm-package-boilerplate-2024",
+  "name": "lite-credit",
   "type": "module",
-  "description": "TS NPM Package Boilerplate for 2024 ",
+  "description": "A tiny, auditable credit wallet that any micro-SaaS can drop in.",
   "version": "0.0.1",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/simonorzel26/ts-npm-package-boilerplate-2024.git"
+    "url": "git+https://github.com/bunkernine/lite-credit.git"
   },
-  "homepage": "https://github.com/simonorzel26/ts-npm-package-boilerplate-2024",
+  "homepage": "https://github.com/bunkernine/lite-credit",
   "files": [
     "dist/**/*"
   ],
   "scripts": {
-    "build": "tsc",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
+    "build:js": "rollup -c",
+    "build": "npm run build:types && npm run build:js",
     "check": "biome check --write ./src",
     "workflow:check": "biome check ./src",
     "release": "pnpm run build && changeset publish"
   },
-  "author": "Simon Orzel",
+  "author": "Sheikh Sifat",
   "license": "MIT",
   "devDependencies": {
     "@biomejs/biome": "1.8.3",
     "@changesets/cli": "^2.27.7",
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
     "@total-typescript/tsconfig": "^1.0.4",
+    "rollup": "^4.55.1",
+    "rollup-plugin-ts": "^3.4.5",
     "typescript": "^5.5.3"
   },
   "bugs": {
